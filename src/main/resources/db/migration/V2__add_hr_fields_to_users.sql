@@ -1,0 +1,11 @@
+-- V2__add_hr_fields_to_users.sql
+-- Ajout des champs de synchronisation avec le backend HR
+
+ALTER TABLE users
+ADD COLUMN IF NOT EXISTS matricule VARCHAR(50),
+ADD COLUMN IF NOT EXISTS nom VARCHAR(100),
+ADD COLUMN IF NOT EXISTS prenom VARCHAR(100),
+ADD COLUMN IF NOT EXISTS poste VARCHAR(100),
+ADD COLUMN IF NOT EXISTS departement VARCHAR(100),
+ADD COLUMN IF NOT EXISTS date_embauche DATE,
+ADD COLUMN IF NOT EXISTS solde_conge INTEGER DEFAULT 25;
